@@ -378,6 +378,17 @@ a:focus {
         flex-direction: column;
         align-items: stretch;
     }
+
+    /* Stack the logo and navigation vertically */
+    .header-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Allow navigation links to move to another row */
+    nav ul {
+        flex-wrap: wrap;
+    }
 }
 
 /* Shared Header and Navigation */
