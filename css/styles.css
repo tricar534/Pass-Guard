@@ -379,3 +379,37 @@ a:focus {
         align-items: stretch;
     }
 }
+
+/* Shared Header and Navigation */
+
+/* Sets the maximum width and centers the content */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Arranges the logo and navigation side by side */
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Styles the PassGuard logo */
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1e293b;
+    text-decoration: none;
+}
+
+/* Displays navigation links horizontally */
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
