@@ -7,13 +7,13 @@ PassGuard is a web application for checking password strength, generating secure
 - Password strength checker
 - Password strength recommendations
 - Customizable password generator
-- Password vault
+- Password vault for managing saved passwords
 
 ## Pages
 
-1. Password Checker
-2. Password Generator
-3. Password Vault
+1. **Password Checker** (`index.html`)
+2. **Password Generator** (`generator.html`)
+3. **Password Vault** (`vault.html`)
 
 ## Technologies
 
@@ -21,13 +21,28 @@ PassGuard is a web application for checking password strength, generating secure
 - CSS
 - JavaScript (planned)
 
-## Screenshot
+## Screenshots
 
-![PassGuard Screenshot](images/BasicHomescreen.png)
+### Password Checker
+
+![Password Checker](images/homepage.png)
+
+### Password Generator
+
+![Password Generator](images/passwordGenerator.png)
+
+### Password Vault
+
+![Password Vault](images/passwordVault.png)
 
 ## Project Status
 
-Milestone #1 – HTML and CSS implementation.
+**Milestone #1 – HTML and CSS**
+
+- Completed the layout for all three pages
+- Added shared navigation and styling
+- Added responsive design for smaller screens
+- JavaScript functionality will be implemented in future milestones
 
 ## Course
 
