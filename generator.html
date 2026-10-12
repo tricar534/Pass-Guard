@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator | PassGuard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Shared header + navigation (same on every page) -->
+  <header>
+    <div class="container header-content">
+      <a href="index.html" class="logo">PassGuard</a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Password Checker</a></li>
+          <li><a href="generator.html" class="active" aria-current="page">Password Generator</a></li>
+          <li><a href="vault.html">Password Vault</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="page-intro">
+      <h1>Password Generator</h1>
+      <p>
+        Create a random password that is hard to guess. Pick a length and the
+        types of characters you want, then generate a new one.
+      </p>
+    </section>
+
+    <!-- Generated password output -->
+    <section class="card generator-output">
+      <label for="generated-password">Your new password</label>
+      <div class="output-row">
+        <input type="text" id="generated-password" name="generated-password"
+               value="t7#Qm2!vRx9@Lp4e" readonly>
+        <button type="button" class="btn btn-secondary">Copy</button>
+      </div>
+      <p class="hint">Sample password shown. Generating and copying will be added with JavaScript later.</p>
+    </section>
+
+    <div class="generator-layout">
+
+      <!-- Options form -->
+      <section class="card generator-options">
+        <h2>Options</h2>
+        <form>
+          <div class="form-group">
+            <label for="password-length">Password length</label>
+            <input type="number" id="password-length" name="password-length"
+                   min="8" max="64" value="16">
+            <small>Choose between 8 and 64 characters.</small>
+          </div>
+
+          <fieldset class="checkbox-group">
+            <legend>Include these characters</legend>
+
+            <label for="include-uppercase">
+              <input type="checkbox" id="include-uppercase" name="include-uppercase" checked>
+              Uppercase letters (A&ndash;Z)
+            </label>
+
+            <label for="include-lowercase">
+              <input type="checkbox" id="include-lowercase" name="include-lowercase" checked>
+              Lowercase letters (a&ndash;z)
+            </label>
+
+            <label for="include-numbers">
+              <input type="checkbox" id="include-numbers" name="include-numbers" checked>
+              Numbers (0&ndash;9)
+            </label>
+
+            <label for="include-symbols">
+              <input type="checkbox" id="include-symbols" name="include-symbols">
+              Symbols (! @ # $ %)
+            </label>
+          </fieldset>
+
+          <button type="button" class="btn btn-primary btn-full">Generate Password</button>
+        </form>
+      </section>
+
+      <!-- Instructions -->
+      <section class="card instructions">
+        <h2>How to use it</h2>
+        <ol>
+          <li>Set the length. Longer passwords are harder to crack, so 16 or more is a good target.</li>
+          <li>Check the character types you want. Using all four gives the strongest result.</li>
+          <li>Click <strong>Generate Password</strong> to make a new one.</li>
+          <li>Click <strong>Copy</strong>, then save it in your vault.</li>
+        </ol>
+        <p class="tip">
+          Some websites don't allow symbols. If a site rejects your password,
+          uncheck Symbols and generate a new one.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 PassGuard. Class project &ndash; please don't store real passwords here.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
