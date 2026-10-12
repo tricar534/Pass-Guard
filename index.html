@@ -1,30 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PassGuard</title>
+    <title>Password Checker | PassGuard</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
 
+    <!-- Shared Header and Navigation -->
     <header>
-        <h1>PassGuard</h1>
+        <div class="container header-content">
+            <a href="index.html" class="logo">PassGuard</a>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active" aria-current="page">Password Checker</a></li>
+                    <li><a href="generator.html">Password Generator</a></li>
+                    <li><a href="vault.html">Password Vault</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <nav>
-        <a href="index.html">Password Checker</a>
-        <a href="generator.html">Password Generator</a>
-        <a href="vault.html">Password Vault</a>
-    </nav>
+    <!-- Main Page Content -->
+    <div class="container checker-page">
 
-    <main>
-        <!-- Page content goes here -->
-    </main>
+        <!-- Page Title and Description -->
+        <div class="page-intro">
+            <h1>Password Checker</h1>
+            <p>Check your password strength and learn how to improve it.</p>
+        </div>
 
+        <!-- Password Checker -->
+        <div class="checker card">
+
+            <h2>Password Strength Checker</h2>
+            <p>Enter a password to check its strength.</p>
+
+            
+            <!-- Password Input -->
+            <div class="form-group">
+                <label for="password">Enter Password:</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Enter your password">
+            </div>
+
+            <!-- Show Password Option -->
+            <div class="show-password">
+                <input type="checkbox" id="show-password">
+                <label for="show-password">Show Password</label>
+            </div>
+            
+            <button type="button" class="btn btn-primary">
+                Check Strength
+            </button>
+
+            
+            <!-- Password Strength Display -->
+            <div class="strength">
+                <h3>Password Strength</h3>
+                <p>Strength: Not checked yet</p>
+                <div class="strength-bar"></div>
+            </div>
+
+            <!-- Password Requirements -->
+            <div class="requirements">
+                <h3>Password Requirements</h3>
+
+                <ul>
+                    <li>At least 8 characters</li>
+                    <li>Contains an uppercase letter</li>
+                    <li>Contains a lowercase letter</li>
+                    <li>Contains a number</li>
+                    <li>Contains a special character</li>
+                </ul>
+            </div>
+
+            <!-- Security Recommendations -->
+            <div class="recommendations">
+                <h3>Security Recommendations</h3>
+
+                <p>Tips for creating a stronger password:</p>
+
+                <ul>
+                    <li>Use at least 12 characters.</li>
+                    <li>Use uppercase and lowercase letters.</li>
+                    <li>Include numbers and special characters.</li>
+                    <li>Avoid common passwords and personal information.</li>
+                    <li>Use a different password for each account.</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 PassGuard</p>
+        <div class="container">
+            <p>&copy; 2026 PassGuard. Class project &ndash; please don't store real passwords here.</p>
+        </div>
     </footer>
 
 </body>
