@@ -474,3 +474,7 @@ nav ul {
 .checker-page {
     padding: 20px;
 }
+/* Show Password Option */
+.show-password {
+    margin-bottom: 20px;
+}
