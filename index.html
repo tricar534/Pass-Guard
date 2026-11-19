@@ -54,16 +54,23 @@
                 <label for="show-password">Show Password</label>
             </div>
             
-            <button type="button" class="btn btn-primary">
-                Check Strength
+            <button type="button" id="copy-password-btn" class="btn btn-primary">
+                Copy Password
             </button>
 
             
             <!-- Password Strength Display -->
             <div class="strength">
                 <h3>Password Strength</h3>
-                <p>Strength: Not checked yet</p>
-                <div class="strength-bar"></div>
+                <p id="strength-text">Strength: Not checked yet</p>
+
+                <!-- Container for the password strength meter -->
+                <div class="strength-bar">
+                    
+                    <!-- JavaScript will change the width and color of this fill -->
+                    <div id="strength-fill"></div>
+               
+                </div>
             </div>
 
             <!-- Password Requirements -->
@@ -71,11 +78,11 @@
                 <h3>Password Requirements</h3>
 
                 <ul>
-                    <li>At least 8 characters</li>
-                    <li>Contains an uppercase letter</li>
-                    <li>Contains a lowercase letter</li>
-                    <li>Contains a number</li>
-                    <li>Contains a special character</li>
+                    <li id="req-length">At least 8 characters</li>
+                    <li id="req-uppercase">Contains an uppercase letter</li>
+                    <li id="req-lowercase">Contains a lowercase letter</li>
+                    <li id="req-number">Contains a number</li>
+                    <li id="req-special">Contains a special character</li>
                 </ul>
             </div>
 
@@ -83,6 +90,13 @@
             <div class="recommendations">
                 <h3>Security Recommendations</h3>
 
+                <!-- Personalized recommendations from JavaScript -->
+                <p>Suggestions for your password:</p>
+
+                <ul id="recommendation-list">
+                    <li>Enter a password to see suggestions.</li>
+                </ul>
+                
                 <p>Tips for creating a stronger password:</p>
 
                 <ul>
@@ -104,6 +118,9 @@
             <p>&copy; 2026 PassGuard. Class project &ndash; please don't store real passwords here.</p>
         </div>
     </footer>
+
+    <!-- Connect JavaScript file for Password Checker -->
+    <script src="js/checker.js"></script>
 
 </body>
 </html>
