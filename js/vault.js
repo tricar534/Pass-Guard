@@ -45,14 +45,37 @@
 // Get the vault list container from HTML
 const vaultList = document.getElementById("vault-list");
 
+// Get the search input from HTML
+const searchInput = document.getElementById("vault-search");
+
 // This function displays all accounts in the vault
+
 function displayAccounts() {
 
     // Clear existing cards before displaying accounts
     vaultList.innerHTML = "";
 
+    // Get the current search text
+    // Convert to lowercase so searching is not case-sensitive
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    // Count how many accounts match the search
+    let matchCount = 0;
+
     // Loop through each account in the array
     for (let account of vaultAccounts) {
+
+        // Convert the account information to lowercase
+        const websiteName = account.website.toLowerCase();
+        const usernameName = account.username.toLowerCase();
+
+        // Skip accounts that do not match the search
+        if (!websiteName.includes(searchText) && !usernameName.includes(searchText)) {
+            continue;
+        }
+
+        // This account matches the search
+        matchCount++;
 
         // Create a card for the account
         const card = document.createElement("article");
@@ -131,8 +154,24 @@ function displayAccounts() {
 
         // Add the completed card to the webpage
         vaultList.appendChild(card);
+
+    } // End of for loop
+
+    // Show a message if no accounts match the search
+    if (matchCount === 0) {
+
+        // Create a paragraph for the message
+        const message = document.createElement("p");
+
+        // Set the message text
+        message.textContent = "No matching accounts found.";
+
+        // Display the message on the webpage
+        vaultList.appendChild(message);
     }
-}
+
+} // End of displayAccounts function
+
 
 
 // ==========================================
@@ -219,6 +258,13 @@ addPasswordForm.addEventListener("submit", function(event) {
 addPasswordForm.addEventListener("input", function() {
     formMessage.textContent = "";
 });
+
+// ==========================================
+// Search Vault Accounts
+// ==========================================
+
+// Run displayAccounts whenever the user types in Search
+searchInput.addEventListener("input", displayAccounts);
 
 // Display the demo accounts when the page loads
 displayAccounts();

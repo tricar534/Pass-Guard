@@ -29,17 +29,15 @@
       <p>Keep your saved logins in one place. Search for an account or add a new one.</p>
     </section>
 
-    <!-- Search + add button -->
+    <!-- Search saved accounts -->
     <section class="vault-toolbar">
+      
       <label for="vault-search" class="visually-hidden">Search saved passwords</label>
+      
       <input type="search" id="vault-search" name="vault-search"
              placeholder="Search by website or username">
-      <!-- Links down to the form below, so it works without JavaScript -->
-      <a href="#add-password" class="btn btn-primary">Add Password</a>
-    </section>
 
-    <!-- Saved passwords -->
-    <section class="vault-list" id="vault-list" aria-label="Saved passwords">
+    </section>
 
     <!-- Saved passwords -->
     <!-- JavaScript will create the account cards inside this section -->
@@ -47,7 +45,7 @@
 
     </section>
 
-    <!-- Add password form (static for now, doesn't save yet) -->
+    <!-- Add password form - JavaScript handles saving demo accounts -->
     <section class="card add-password" id="add-password">
       <h2>Add a password</h2>
      
@@ -74,7 +72,7 @@
         <button type="submit" class="btn btn-primary">
             Save Password
         </button>
-        
+
         <!-- Displays validation errors and success messages -->
         <p id="form-message" aria-live="polite"></p>
 
