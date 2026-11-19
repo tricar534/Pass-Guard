@@ -8,7 +8,7 @@
 console.log("Password Checker JavaScript connected!");
 
 // ==========================================
-// Show and hide password input
+// Show and hide password
 // ==========================================
 
 // Get the password input from HTML
@@ -31,6 +31,37 @@ showPassword.addEventListener("change", function() {
 
 });
 
+
+// ==========================================
+// Helper Functions
+// ==========================================
+
+// This function changes the requirement's text color
+// Green means the requirement passed, red means it failed
+function updateRequirement(requirement, passed) {
+
+    if (passed) {
+        requirement.style.color = "green";
+    }
+    else {
+        requirement.style.color = "red";
+    }
+}
+
+ // This function displays a recommendation
+ function addRecommendation(message) {
+
+     // Create a new list item (<li>)
+     const item = document.createElement("li");
+
+     // Set the text of the list item
+     item.textContent = message;
+
+     // Add the new list item to the recommendation list
+     recommendationList.appendChild(item);
+
+ }
+
 // ==========================================
 // Password requirement validation
 // ==========================================
@@ -48,21 +79,12 @@ const strengthText = document.getElementById("strength-text");
 // Get the colored strength bar from HTML
 const strengthFill = document.getElementById("strength-fill");
 
+// Get the recommendation list from HTML
+const recommendationList = document.getElementById("recommendation-list");
 
-// This function changes the requirement's text color
-// Green means the requirement passed, red means it failed
-function updateRequirement(requirement, passed) {
 
-    if (passed) {
-        requirement.style.color = "green";
-    }
-    else {
-        requirement.style.color = "red";
-    }
-
-}
-
-// This function checks the password against all 5 requirements
+// Checks password requirements, calculates strength,
+// updates the strength meter, and displays recommendations
 function checkRequirements() {
 
     // Get the current password typed by the user
@@ -82,6 +104,12 @@ function checkRequirements() {
         // Reset the strength meter to empty
         strengthFill.style.width = "0%";
         strengthFill.style.backgroundColor = "gray";
+
+        // Clear recommendations when password is empty
+        recommendationList.innerHTML = "";
+
+        // Display the default recommendation
+        addRecommendation("Enter a password to see suggestions.");
 
         return;
     }
@@ -137,6 +165,29 @@ function checkRequirements() {
         strengthFill.style.width = "25%";
         strengthFill.style.backgroundColor = "red";
     }
+
+    // ==========================================
+    // Update Password Recommendations
+    // ==========================================
+
+    // Clear old recommendations before adding new ones
+    recommendationList.innerHTML = "";
+
+    // Recommend a longer password if needed
+    if (!hasLength) { addRecommendation("Use at least 8 characters."); }
+    else if (password.length < 12) { addRecommendation("Try using at least 12 characters."); }
+
+    // Check which character types are missing
+    if (!hasUppercase) { addRecommendation("Add an uppercase letter."); }
+    if (!hasLowercase) { addRecommendation("Add a lowercase letter."); }
+    if (!hasNumber) { addRecommendation("Include a number."); }
+    if (!hasSpecial) { addRecommendation("Include a special character."); }
+
+    // Display a message if all basic requirements are met
+    if (password.length >= 12 && score === 5) { 
+        addRecommendation("All basic requirements met! Use a unique, unpredictable password."); 
+    }
+
 }
 
 // Run checkRequirements every time the user types
