@@ -147,6 +147,9 @@ const websiteInput = document.getElementById("new-website");
 const usernameInput = document.getElementById("new-username");
 const newPasswordInput = document.getElementById("new-password");
 
+// Get the form message element from HTML
+const formMessage = document.getElementById("form-message");
+
 // Start new account IDs at 4 because demo accounts use 1, 2, and 3
 let nextAccountId = 4;
 
@@ -162,9 +165,28 @@ addPasswordForm.addEventListener("submit", function(event) {
     const username = usernameInput.value.trim();
     const password = newPasswordInput.value;
 
-    // Make sure the user entered all three fields
-    if (website === "" || username === "" || password === "") {
-        alert("Please fill in all fields.");
+    // ==========================================
+    // Form Validation
+    // ==========================================
+
+    // Check if the website field is empty
+    if (website === "") {
+        formMessage.textContent = "Please enter a website.";
+        formMessage.style.color = "red";
+        return;
+    }
+
+    // Check if the username field is empty
+    if (username === "") {
+        formMessage.textContent = "Please enter a username or email.";
+        formMessage.style.color = "red";
+        return;
+    }
+
+    // Check if the password field is empty or only spaces
+    if (password.trim() === "") {
+        formMessage.textContent = "Please enter a password.";
+        formMessage.style.color = "red";
         return;
     }
 
@@ -187,6 +209,15 @@ addPasswordForm.addEventListener("submit", function(event) {
 
     // Clear the form after saving
     addPasswordForm.reset();
+
+    // Tell the user the demo account was added successfully
+    formMessage.textContent = "Demo account added successfully!";
+    formMessage.style.color = "green";
+});
+
+// Clear the previous message when the user types in the form
+addPasswordForm.addEventListener("input", function() {
+    formMessage.textContent = "";
 });
 
 // Display the demo accounts when the page loads
