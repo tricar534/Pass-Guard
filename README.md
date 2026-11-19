@@ -1,13 +1,31 @@
 # PassGuard
 
-PassGuard is a web application for checking password strength, generating secure passwords, and managing saved passwords.
+PassGuard is a front-end web application for checking password strength, generating passwords, and managing demo password accounts. This project was developed for CPSC 349 using HTML, CSS, and JavaScript.
 
 ## Features
 
-- Password strength checker
-- Password strength recommendations
-- Customizable password generator
-- Password vault for managing saved passwords
+### Password Checker
+- Real-time password strength checking (Weak, Medium, Strong)
+- Dynamic password strength meter
+- Password requirement validation
+- Personalized password recommendations
+- Show/Hide Password functionality
+- Copy Password button
+
+### Password Generator
+- Customizable password length
+- Uppercase, lowercase, numbers, and symbols
+- Generate and copy passwords
+- JavaScript functionality in progress
+
+### Password Vault
+- Display saved demo accounts dynamically
+- Add new password accounts
+- Form validation and success/error messages
+- Search accounts by website or username
+- Edit and Delete functionality in progress
+
+**Note:** The Password Vault currently stores demo accounts in a JavaScript array. Added accounts reset when the page is refreshed. PassGuard is a class project and should not be used to store real passwords.
 
 ## Pages
 
@@ -19,30 +37,54 @@ PassGuard is a web application for checking password strength, generating secure
 
 - HTML
 - CSS
-- JavaScript (planned)
+- JavaScript
+- DOM Programming
 
 ## Screenshots
 
 ### Password Checker
 
-![Password Checker](images/homepage.png)
+**Strong Password**
+![Strong Password](images/checkerStrong.png)
 
-### Password Generator
-
-![Password Generator](images/passwordGenerator.png)
+**Weak Password**  
+![Weak Password](images/checkerWeak.png)
 
 ### Password Vault
 
-![Password Vault](images/passwordVault.png)
+**Vault Page**  
+![Vault Page](images/passwordVault.png)
+
+**Add Account**
+![Add Account](images/vaultAdd.png)
+
+**Search Accounts**
+![Search Accounts](images/vaultSearch.png)
+
+### Password Generator
+
+**Generated Password**
+![Password Generator](images/generatorWorking.png)
 
 ## Project Status
 
-**Milestone #1 – HTML and CSS**
+### Milestone #1 – HTML and CSS (Completed)
 
 - Completed the layout for all three pages
 - Added shared navigation and styling
 - Added responsive design for smaller screens
-- JavaScript functionality will be implemented in future milestones
+
+### Milestone #2 – JavaScript and DOM Programming (In Progress)
+
+- Implemented interactive Password Checker functionality
+- Added live password validation and strength calculations
+- Added dynamic strength meter and recommendations
+- Implemented Show/Hide and Copy Password
+- Implemented dynamic Password Vault account display
+- Added functionality to create new demo accounts
+- Added form validation and feedback messages
+- Implemented live Vault search functionality
+- Password Generator and Vault Edit/Delete functionality are being completed
 
 ## Course
 
