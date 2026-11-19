@@ -45,6 +45,9 @@ const specialRequirement = document.getElementById("req-special");
 // Get the strength text element from HTML
 const strengthText = document.getElementById("strength-text");
 
+// Get the colored strength bar from HTML
+const strengthFill = document.getElementById("strength-fill");
+
 
 // This function changes the requirement's text color
 // Green means the requirement passed, red means it failed
@@ -75,6 +78,11 @@ function checkRequirements() {
         
         // Reset the strength label when password input is empty
         strengthText.textContent = "Strength: Not checked yet";
+
+        // Reset the strength meter to empty
+        strengthFill.style.width = "0%";
+        strengthFill.style.backgroundColor = "gray";
+
         return;
     }
 
@@ -107,15 +115,27 @@ function checkRequirements() {
     if (hasNumber) { score++; }
     if (hasSpecial) { score++; }
 
-    // Determine password strength based on the score
+    // Determine password strength and update the meter
     if (password.length >= 12 && score === 5) {
+
+        // Strong password - green bar at 100%
         strengthText.textContent = "Strength: Strong";
+        strengthFill.style.width = "100%";
+        strengthFill.style.backgroundColor = "green";
     }
     else if (hasLength && score >= 3) {
+
+        // Medium password - orange bar at 60%
         strengthText.textContent = "Strength: Medium";
+        strengthFill.style.width = "60%";
+        strengthFill.style.backgroundColor = "orange";
     }
     else {
+
+        // Weak password - red bar at 25%
         strengthText.textContent = "Strength: Weak";
+        strengthFill.style.width = "25%";
+        strengthFill.style.backgroundColor = "red";
     }
 }
 
