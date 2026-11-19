@@ -196,3 +196,43 @@ function checkRequirements() {
 
 // Run checkRequirements every time the user types automatically
 passwordInput.addEventListener("input", checkRequirements);
+
+
+
+// ==========================================
+// Copy Password
+// ==========================================
+
+// Get the Copy Password button from HTML
+const copyButton = document.getElementById("copy-password-btn");
+
+// Listen for clicks on the Copy Password button
+copyButton.addEventListener("click", function() {
+
+    // Get the current password from the input
+    const password = passwordInput.value;
+
+    // Check if the password input is empty
+    if (password === "") {
+        copyButton.textContent = "Nothing to Copy";
+        return;
+    }
+
+    // Copy the password to the clipboard
+    navigator.clipboard.writeText(password).then(function() {
+
+        // Update the button after copying successfully
+        copyButton.textContent = "Copied!";
+
+    }).catch(function() {
+
+        // Display a message if copying fails
+        copyButton.textContent = "Copy Failed";
+
+    });
+});
+
+// Reset button text when the password changes
+passwordInput.addEventListener("input", function() {
+    copyButton.textContent = "Copy Password";
+});
