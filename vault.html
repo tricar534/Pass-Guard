@@ -29,72 +29,29 @@
       <p>Keep your saved logins in one place. Search for an account or add a new one.</p>
     </section>
 
-    <!-- Search + add button -->
+    <!-- Search saved accounts -->
     <section class="vault-toolbar">
+      
       <label for="vault-search" class="visually-hidden">Search saved passwords</label>
+      
       <input type="search" id="vault-search" name="vault-search"
              placeholder="Search by website or username">
-      <!-- Links down to the form below, so it works without JavaScript -->
-      <a href="#add-password" class="btn btn-primary">Add Password</a>
+
     </section>
 
     <!-- Saved passwords -->
-    <section class="vault-list" aria-label="Saved passwords">
-
-      <article class="vault-card">
-        <div class="vault-card-header">
-          <h2>GitHub</h2>
-          <span class="vault-meta">Updated 3 days ago</span>
-        </div>
-        <p class="vault-field"><span>Username</span> alex.rivera</p>
-        <div class="vault-field">
-          <label for="pw-github">Password</label>
-          <input type="password" id="pw-github" value="samplepassword1" readonly>
-        </div>
-        <div class="vault-actions">
-          <button type="button" class="btn btn-secondary">Edit</button>
-          <button type="button" class="btn btn-danger">Delete</button>
-        </div>
-      </article>
-
-      <article class="vault-card">
-        <div class="vault-card-header">
-          <h2>Canvas</h2>
-          <span class="vault-meta">Updated 2 weeks ago</span>
-        </div>
-        <p class="vault-field"><span>Username</span> arivera@university.edu</p>
-        <div class="vault-field">
-          <label for="pw-canvas">Password</label>
-          <input type="password" id="pw-canvas" value="samplepassword2" readonly>
-        </div>
-        <div class="vault-actions">
-          <button type="button" class="btn btn-secondary">Edit</button>
-          <button type="button" class="btn btn-danger">Delete</button>
-        </div>
-      </article>
-
-      <article class="vault-card">
-        <div class="vault-card-header">
-          <h2>Spotify</h2>
-          <span class="vault-meta">Updated 1 month ago</span>
-        </div>
-        <p class="vault-field"><span>Username</span> alexr.music@gmail.com</p>
-        <div class="vault-field">
-          <label for="pw-spotify">Password</label>
-          <input type="password" id="pw-spotify" value="samplepassword3" readonly>
-        </div>
-        <div class="vault-actions">
-          <button type="button" class="btn btn-secondary">Edit</button>
-          <button type="button" class="btn btn-danger">Delete</button>
-        </div>
-      </article>
+    <!-- JavaScript will create the account cards inside this section -->
+    <section class="vault-list" id="vault-list" aria-label="Saved passwords"> </section>
 
     </section>
 
-    <!-- Add password form (static for now, doesn't save yet) -->
+    <!-- Add password form - JavaScript handles saving demo accounts -->
     <section class="card add-password" id="add-password">
       <h2>Add a password</h2>
-      <form class="add-password-form">
+     
+      <!-- Form used to add a new account to the vault -->
+      <form class="add-password-form" id="add-password-form">
+     
         <div class="form-group">
           <label for="new-website">Website</label>
           <input type="text" id="new-website" name="new-website" placeholder="e.g. github.com">
@@ -111,7 +68,14 @@
           <small>Need one? <a href="generator.html">Generate a strong password</a>.</small>
         </div>
 
-        <button type="button" class="btn btn-primary">Save Password</button>
+        <!-- Submit the new account information -->
+        <button type="submit" class="btn btn-primary">
+            Save Password
+        </button>
+
+        <!-- Displays validation errors and success messages -->
+        <p id="form-message" aria-live="polite"></p>
+
       </form>
     </section>
 
@@ -123,5 +87,7 @@
     </div>
   </footer>
 
+    <!-- Connect javascript for password vault-->
+     <script src="js/vault.js"></script>
 </body>
 </html>
