@@ -37,3 +37,18 @@
 
  // Display the number of demo accounts in the console
  console.log("Vault accounts:", vaultAccounts.length);
+
+// ==========================================
+// Display Vault Accounts
+// ==========================================
+
+// Get the vault list container from HTML
+const vaultList = document.getElementById("vault-list");
+
+// Loop through each account in the vault array
+for (let account of vaultAccounts) {
+
+    // Display the account information in the console
+    console.log(account.website);
+    console.log(account.username);
+}
