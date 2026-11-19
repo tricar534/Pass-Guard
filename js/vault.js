@@ -134,5 +134,60 @@ function displayAccounts() {
     }
 }
 
+
+// ==========================================
+// Add New Vault Account
+// ==========================================
+
+// Get the Add Password form from HTML
+const addPasswordForm = document.getElementById("add-password-form");
+
+// Get the three input fields from HTML
+const websiteInput = document.getElementById("new-website");
+const usernameInput = document.getElementById("new-username");
+const newPasswordInput = document.getElementById("new-password");
+
+// Start new account IDs at 4 because demo accounts use 1, 2, and 3
+let nextAccountId = 4;
+
+
+// Listen for the form being submitted
+addPasswordForm.addEventListener("submit", function(event) {
+
+    // Prevent the browser from refreshing the page
+    event.preventDefault();
+
+    // Get the information entered by the user
+    const website = websiteInput.value.trim();
+    const username = usernameInput.value.trim();
+    const password = newPasswordInput.value;
+
+    // Make sure the user entered all three fields
+    if (website === "" || username === "" || password === "") {
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    // Create a new account object
+    const newAccount = {
+        id: nextAccountId,
+        website: website,
+        username: username,
+        password: password
+    };
+
+    // Add the new account to our vault array
+    vaultAccounts.push(newAccount);
+
+    // Increase the ID for the next account
+    nextAccountId++;
+
+    // Refresh the displayed account cards
+    displayAccounts();
+
+    // Clear the form after saving
+    addPasswordForm.reset();
+});
+
 // Display the demo accounts when the page loads
 displayAccounts();

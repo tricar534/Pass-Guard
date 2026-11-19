@@ -50,7 +50,10 @@
     <!-- Add password form (static for now, doesn't save yet) -->
     <section class="card add-password" id="add-password">
       <h2>Add a password</h2>
-      <form class="add-password-form">
+     
+      <!-- Form used to add a new account to the vault -->
+      <form class="add-password-form" id="add-password-form">
+     
         <div class="form-group">
           <label for="new-website">Website</label>
           <input type="text" id="new-website" name="new-website" placeholder="e.g. github.com">
@@ -67,7 +70,11 @@
           <small>Need one? <a href="generator.html">Generate a strong password</a>.</small>
         </div>
 
-        <button type="button" class="btn btn-primary">Save Password</button>
+        <!-- Submit the new account information -->
+        <button type="submit" class="btn btn-primary">
+            Save Password
+        </button>
+        
       </form>
     </section>
 
