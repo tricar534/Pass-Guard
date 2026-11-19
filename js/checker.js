@@ -190,11 +190,9 @@ function checkRequirements() {
 
 }
 
-// Run checkRequirements every time the user types
+// ==========================================
+// Event Listener
+// ==========================================
+
+// Run checkRequirements every time the user types automatically
 passwordInput.addEventListener("input", checkRequirements);
-
-// Get the Check Strength button from HTML
-const checkButton = document.getElementById("check-strength-btn");
-
-// Run the same password check when the button is clicked
-checkButton.addEventListener("click", checkRequirements);
