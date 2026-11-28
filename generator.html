@@ -37,10 +37,13 @@
       <label for="generated-password">Your new password</label>
       <div class="output-row">
         <input type="text" id="generated-password" name="generated-password"
-               value="t7#Qm2!vRx9@Lp4e" readonly>
-        <button type="button" class="btn btn-secondary">Copy</button>
+               value="" readonly>
+        <button type="button" id="copy-btn" class="btn btn-secondary">Copy</button>
       </div>
-      <p class="hint">Sample password shown. Generating and copying will be added with JavaScript later.</p>
+      <!-- JavaScript shows generate/copy feedback and errors here -->
+      <p class="hint" id="generator-message" aria-live="polite">
+        A new password is created when the page loads. Change the options and click Generate Password to make another.
+      </p>
     </section>
 
     <div class="generator-layout">
@@ -48,7 +51,7 @@
       <!-- Options form -->
       <section class="card generator-options">
         <h2>Options</h2>
-        <form>
+        <form id="generator-form">
           <div class="form-group">
             <label for="password-length">Password length</label>
             <input type="number" id="password-length" name="password-length"
@@ -76,11 +79,11 @@
 
             <label for="include-symbols">
               <input type="checkbox" id="include-symbols" name="include-symbols">
-              Symbols (! @ # $ %)
+              Symbols (! @ # $ % ^ &amp; *)
             </label>
           </fieldset>
 
-          <button type="button" class="btn btn-primary btn-full">Generate Password</button>
+          <button type="button" id="generate-btn" class="btn btn-primary btn-full">Generate Password</button>
         </form>
       </section>
 
@@ -108,5 +111,7 @@
     </div>
   </footer>
 
+  <!-- Connect JavaScript file for Password Generator -->
+  <script src="js/generator.js"></script>
 </body>
 </html>

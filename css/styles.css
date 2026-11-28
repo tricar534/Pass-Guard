@@ -363,6 +363,29 @@ a:focus {
     max-width: 480px;
 }
 
+/* ---------- Vault Edit / Delete (Partner 2, Milestone #2) ---------- */
+
+/* .btn sets display, which would override the hidden attribute,
+   so make sure hidden elements (like the Cancel button) stay hidden */
+[hidden] {
+    display: none !important;
+}
+
+/* Edit/Delete feedback above the cards */
+.vault-message {
+    margin: 0 0 16px;
+}
+
+.vault-message:empty {
+    display: none;
+}
+
+/* Highlights the card that is currently being edited */
+.vault-card.editing {
+    border-top-color: #f59e0b;
+    background-color: #fffbeb;
+}
+
 
 /* ---------- Small screens ---------- */
 

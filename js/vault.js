@@ -3,8 +3,8 @@
  // PassGuard - Password Vault
  // ==========================================
 
- // This file handles adding, displaying,
- // and searching demo password entries.
+ // This file handles adding, displaying, searching,
+ // editing, and deleting demo password entries.
 
  console.log("Password Vault JavaScript connected!");
 
@@ -81,6 +81,11 @@ function displayAccounts() {
         const card = document.createElement("article");
         card.className = "vault-card";
 
+        // Highlight the card if this account is being edited
+        if (account.id === editingAccountId) {
+            card.classList.add("editing");
+        }
+
         // Create the card header
         const header = document.createElement("div");
         header.className = "vault-card-header";
@@ -137,11 +142,25 @@ function displayAccounts() {
         editButton.className = "btn btn-secondary";
         editButton.textContent = "Edit";
 
+        // Screen readers hear "Edit GitHub" instead of just "Edit"
+        editButton.setAttribute("aria-label", "Edit " + account.website);
+
+        // When clicked, load THIS account into the form
+        editButton.addEventListener("click", function() {
+            startEditing(account.id);
+        });
+
         // Create Delete button
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.className = "btn btn-danger";
         deleteButton.textContent = "Delete";
+        deleteButton.setAttribute("aria-label", "Delete " + account.website);
+
+        // When clicked, remove THIS account from the vault
+        deleteButton.addEventListener("click", function() {
+            deleteAccount(account.id);
+        });
 
         actions.appendChild(editButton);
         actions.appendChild(deleteButton);
@@ -164,7 +183,13 @@ function displayAccounts() {
         const message = document.createElement("p");
 
         // Set the message text
-        message.textContent = "No matching accounts found.";
+        // (different message when every account has been deleted)
+        if (vaultAccounts.length === 0) {
+            message.textContent = "Your vault is empty. Add an account below.";
+        }
+        else {
+            message.textContent = "No matching accounts found.";
+        }
 
         // Display the message on the webpage
         vaultList.appendChild(message);
@@ -191,6 +216,10 @@ const formMessage = document.getElementById("form-message");
 
 // Start new account IDs at 4 because demo accounts use 1, 2, and 3
 let nextAccountId = 4;
+
+// ID of the account being edited
+// null means the form is adding a new account
+let editingAccountId = null;
 
 
 // Listen for the form being submitted
@@ -229,6 +258,40 @@ addPasswordForm.addEventListener("submit", function(event) {
         return;
     }
 
+    // ==========================================
+    // Save Edits to an Existing Account
+    // ==========================================
+
+    if (editingAccountId !== null) {
+
+        // Find the account being edited in the array
+        const account = findAccountById(editingAccountId);
+
+        // The account may have been deleted while it was being edited
+        if (account === undefined) {
+            stopEditing();
+            formMessage.textContent = "That account no longer exists.";
+            formMessage.style.color = "red";
+            return;
+        }
+
+        // Update the existing entry instead of creating a duplicate
+        account.website = website;
+        account.username = username;
+        account.password = password;
+
+        // Leave edit mode, clear the form, and refresh the cards
+        stopEditing();
+
+        formMessage.textContent = account.website + " account updated successfully!";
+        formMessage.style.color = "green";
+        return;
+    }
+
+    // ==========================================
+    // Add a New Account
+    // ==========================================
+
     // Create a new account object
     const newAccount = {
         id: nextAccountId,
@@ -254,10 +317,126 @@ addPasswordForm.addEventListener("submit", function(event) {
     formMessage.style.color = "green";
 });
 
-// Clear the previous message when the user types in the form
+// Clear the previous messages when the user types in the form
 addPasswordForm.addEventListener("input", function() {
     formMessage.textContent = "";
+    vaultMessage.textContent = "";
 });
+
+
+// ==========================================
+// Edit and Delete Vault Accounts
+// ==========================================
+
+// Get the form title, buttons, and vault message from HTML
+const formTitle = document.getElementById("form-title");
+const saveButton = document.getElementById("save-btn");
+const cancelEditButton = document.getElementById("cancel-edit-btn");
+const vaultMessage = document.getElementById("vault-message");
+
+// Returns the account with a matching ID, or undefined if none is found
+function findAccountById(id) {
+
+    for (let account of vaultAccounts) {
+        if (account.id === id) {
+            return account;
+        }
+    }
+
+    return undefined;
+}
+
+// Fills the form with the selected account so it can be edited
+function startEditing(id) {
+
+    const account = findAccountById(id);
+
+    // Stop if the account could not be found
+    if (account === undefined) {
+        return;
+    }
+
+    // Remember which account is being edited
+    editingAccountId = id;
+
+    // Put the account's current values into the form
+    websiteInput.value = account.website;
+    usernameInput.value = account.username;
+    newPasswordInput.value = account.password;
+
+    // Switch the form into edit mode
+    formTitle.textContent = "Edit password: " + account.website;
+    saveButton.textContent = "Update Password";
+    cancelEditButton.hidden = false;
+    formMessage.textContent = "";
+    vaultMessage.textContent = "";
+
+    // Redraw the cards so the edited card is highlighted
+    displayAccounts();
+
+    // Scroll to the form and put the cursor in the first field
+    document.getElementById("add-password").scrollIntoView({ behavior: "smooth" });
+    websiteInput.focus({ preventScroll: true });
+}
+
+// Switches the form back to adding new accounts
+function stopEditing() {
+
+    editingAccountId = null;
+
+    // Clear the form and reset the title and buttons
+    addPasswordForm.reset();
+    formTitle.textContent = "Add a password";
+    saveButton.textContent = "Save Password";
+    cancelEditButton.hidden = true;
+
+    // Redraw the cards to remove the edit highlight
+    displayAccounts();
+}
+
+// Cancel editing without saving any changes
+cancelEditButton.addEventListener("click", function() {
+    stopEditing();
+    formMessage.textContent = "Edit canceled. No changes were saved.";
+    formMessage.style.color = "";
+});
+
+// Removes only the selected account from the vault
+function deleteAccount(id) {
+
+    const account = findAccountById(id);
+
+    // Stop if the account could not be found
+    if (account === undefined) {
+        return;
+    }
+
+    // Ask the user to confirm before deleting
+    const confirmed = confirm("Delete the " + account.website + " account (" +
+                              account.username + ")? This cannot be undone.");
+
+    if (!confirmed) {
+        return;
+    }
+
+    // Keep every account EXCEPT the one with this ID
+    vaultAccounts = vaultAccounts.filter(function(item) {
+        return item.id !== id;
+    });
+
+    // If the deleted account was being edited, leave edit mode
+    if (editingAccountId === id) {
+        stopEditing();
+        formMessage.textContent = "";
+    }
+
+    // Refresh the cards (the current search is kept)
+    displayAccounts();
+
+    // Tell the user which account was deleted
+    vaultMessage.textContent = account.website + " account deleted.";
+    vaultMessage.style.color = "green";
+}
 
 // ==========================================
 // Search Vault Accounts

@@ -13,17 +13,21 @@ PassGuard is a front-end web application for checking password strength, generat
 - Copy Password button
 
 ### Password Generator
-- Customizable password length
-- Uppercase, lowercase, numbers, and symbols
-- Generate and copy passwords
-- JavaScript functionality in progress
+- Choose a password length from 8 to 64 characters
+- Include uppercase letters, lowercase letters, numbers, and/or symbols
+- Every selected character type is guaranteed to appear in the password
+- Uses the browser's secure random generator (`crypto.getRandomValues`)
+- Validation messages for an invalid length or no character types selected
+- Copy button with copied/error feedback
 
 ### Password Vault
 - Display saved demo accounts dynamically
 - Add new password accounts
 - Form validation and success/error messages
 - Search accounts by website or username
-- Edit and Delete functionality in progress
+- Edit an account: the form fills with its details and saving updates the same entry (with Cancel)
+- Delete an account after a confirmation prompt
+- Edit and Delete also work on filtered search results
 
 **Note:** The Password Vault currently stores demo accounts in a JavaScript array. Added accounts reset when the page is refreshed. PassGuard is a class project and should not be used to store real passwords.
 
@@ -61,6 +65,12 @@ PassGuard is a front-end web application for checking password strength, generat
 **Search Accounts**
 ![Search Accounts](images/vaultSearch.png)
 
+**Edit Account**
+![Edit Account](images/vaultEdit.png)
+
+**Delete Account**
+![Delete Account](images/vaultDelete.png)
+
 ### Password Generator
 
 **Generated Password**
@@ -74,7 +84,7 @@ PassGuard is a front-end web application for checking password strength, generat
 - Added shared navigation and styling
 - Added responsive design for smaller screens
 
-### Milestone #2 – JavaScript and DOM Programming (In Progress)
+### Milestone #2 – JavaScript and DOM Programming (Completed)
 
 - Implemented interactive Password Checker functionality
 - Added live password validation and strength calculations
@@ -84,7 +94,8 @@ PassGuard is a front-end web application for checking password strength, generat
 - Added functionality to create new demo accounts
 - Added form validation and feedback messages
 - Implemented live Vault search functionality
-- Password Generator and Vault Edit/Delete functionality are being completed
+- Implemented the Password Generator (length, character types, validation, secure random, Copy)
+- Implemented Vault Edit and Delete, including on filtered search results
 
 ## Course
 
