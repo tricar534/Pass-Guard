@@ -44,6 +44,15 @@ PassGuard is a front-end web application for checking password strength, generat
 - JavaScript
 - DOM Programming
 
+## How to Run
+
+1. Clone or download the GitHub repository.
+2. Open the PassGuard project folder in VS Code.
+3. Open `index.html` in your web browser.
+4. Use the navigation bar to switch between the Password Checker, Password Generator, and Password Vault.
+
+No additional installation or server setup is required. PassGuard runs using HTML, CSS, and JavaScript directly in the browser.
+
 ## Screenshots
 
 ### Password Checker
