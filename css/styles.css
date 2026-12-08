@@ -346,6 +346,23 @@ a:focus {
     border-style: dashed;
 }
 
+/* Password box and Show/Hide button side by side */
+.vault-password-row {
+    display: flex;
+    gap: 8px;
+}
+
+/* min-width: 0 lets the box shrink so the button fits in narrow cards */
+.vault-password-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.vault-password-row .btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
 /* Pushes the buttons to the bottom so all cards line up */
 .vault-actions {
     display: flex;

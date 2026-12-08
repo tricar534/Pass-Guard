@@ -129,8 +129,40 @@ function displayAccounts() {
         passwordInput.value = account.password;
         passwordInput.readOnly = true;
 
+        // Create the Show/Hide button for this password
+        const showButton = document.createElement("button");
+        showButton.type = "button";
+        showButton.className = "btn btn-secondary";
+        showButton.textContent = "Show";
+
+        // Screen readers hear "Show GitHub password" instead of just "Show"
+        showButton.setAttribute("aria-label", "Show " + account.website + " password");
+
+        // When clicked, switch THIS password between hidden and visible
+        showButton.addEventListener("click", function() {
+
+            // If the password is hidden, show it
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                showButton.textContent = "Hide";
+                showButton.setAttribute("aria-label", "Hide " + account.website + " password");
+            }
+            // Otherwise, hide it again
+            else {
+                passwordInput.type = "password";
+                showButton.textContent = "Show";
+                showButton.setAttribute("aria-label", "Show " + account.website + " password");
+            }
+        });
+
+        // Put the password and the Show/Hide button side by side
+        const passwordRow = document.createElement("div");
+        passwordRow.className = "vault-password-row";
+        passwordRow.appendChild(passwordInput);
+        passwordRow.appendChild(showButton);
+
         passwordField.appendChild(passwordLabel);
-        passwordField.appendChild(passwordInput);
+        passwordField.appendChild(passwordRow);
 
         // Create the Edit and Delete button container
         const actions = document.createElement("div");
